@@ -624,8 +624,8 @@ const GitHubActivity = ({
           data-slot="github-activity-panel"
           data-state={open ? "open" : "closed"}
           className={cn(
-            "absolute inset-x-2.5 bottom-2.5 overflow-hidden bg-card/95 backdrop-blur-xl border border-border/80 shadow-none",
-            open && "top-2.5",
+            "absolute inset-x-1.5 bottom-1.5 overflow-hidden bg-card/95 backdrop-blur-xl border border-border/80 shadow-none",
+            open && "top-1.5",
           )}
           style={{ borderRadius: 12 }}
           transition={transition}
