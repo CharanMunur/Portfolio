@@ -20,10 +20,29 @@ export type OpenSourceProject = {
 
 export const openSourceProjects: OpenSourceProject[] = [
   {
+    name: "Rare UI",
+    slug: "rare-ui",
+    logoLight: "/images/opensource/rareui.svg",
+    logoDark: "/images/opensource/rareui.svg",
+    link: "https://github.com/swamimalode07/rare-ui",
+    description: "A collection of animated React components and interactions.",
+    prs: [
+      {
+        id: "91",
+        title: "fix: align model picker trigger and options",
+        description: "Aligns the model picker trigger and options so the logo and text stay in place when opening and closing.",
+        link: "https://github.com/swamimalode07/rare-ui/pull/91",
+        status: "Open",
+        date: "Nov 2026",
+      },
+    ],
+    issues: [],
+  },
+  {
     name: "Bruno",
     slug: "bruno",
-    logoLight: "/images/opensource/bruno-light.svg",
-    logoDark: "/images/opensource/bruno-dark.svg",
+    logoLight: "/images/opensource/bruno.svg",
+    logoDark: "/images/opensource/bruno.svg",
     link: "https://github.com/usebruno/bruno",
     description: "An open-source, lightweight API client for testing & exploring APIs.",
     prs: [
@@ -41,8 +60,8 @@ export const openSourceProjects: OpenSourceProject[] = [
   {
     name: "Excalidraw",
     slug: "excalidraw",
-    logoLight: "/images/opensource/excalidraw-light.webp",
-    logoDark: "/images/opensource/excalidraw-dark.webp",
+    logoLight: "/images/opensource/excalidraw.webp",
+    logoDark: "/images/opensource/excalidraw.webp",
     link: "https://github.com/excalidraw/excalidraw",
     description: "A virtual collaborative whiteboard tool for sketching hand-drawn diagrams.",
     prs: [
@@ -112,11 +131,19 @@ export const openSourceProjects: OpenSourceProject[] = [
   {
     name: "Reicon",
     slug: "reicon",
-    logoLight: "/images/opensource/reicon-light.webp",
-    logoDark: "/images/opensource/reicon-dark.webp",
+    logoLight: "/images/opensource/reicon.svg",
+    logoDark: "/images/opensource/reicon.svg",
     link: "https://github.com/dqev/reicon",
     description: "A meticulously crafted open-source SVG icon library for modern web apps.",
     prs: [
+      {
+        id: "95",
+        title: "fix(docs): keep sidebars fixed and responsive",
+        description: "Keeps documentation sidebars fixed and scrollable while preserving responsive space for the article.",
+        link: "https://github.com/dqev/reicon/pull/95",
+        status: "Open",
+        date: "Nov 2026",
+      },
       {
         id: "67",
         title: "docs: add syntax highlighting to mcp server code blocks",
