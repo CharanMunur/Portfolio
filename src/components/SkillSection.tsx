@@ -17,7 +17,7 @@ const SkillSection = () => {
         </div>
         <button
           onClick={() => setIsInline(!isInline)}
-          className="flex h-8 w-8 items-center justify-center rounded-md border border-dashed border-border/70 bg-card text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+          className="flex h-8 w-8 items-center justify-center rounded-md bg-card text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
           title={isInline ? "Show animated rows" : "Show inline"}
           aria-label="Toggle inline view"
         >
@@ -32,7 +32,7 @@ const SkillSection = () => {
               {row.items.map((skill) => (
                 <span
                   key={skill.name}
-                  className="bg-card inline-flex items-center gap-1.5 rounded-md border border-dashed px-2.5 py-1.5 text-sm text-foreground transition-colors hover:bg-accent"
+                  className="bg-card inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-sm text-foreground transition-colors hover:bg-muted"
                 >
                   <TechIcon item={skill} className="h-4 w-4" />
                   {skill.name}

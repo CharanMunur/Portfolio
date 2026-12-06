@@ -12,7 +12,7 @@ const BlogCard = ({ title, description, tags, date, readTime }: Blog) => {
       tabIndex={0}
       onClick={() => navigate(slug)}
       onKeyDown={(e) => e.key === "Enter" && navigate(slug)}
-      className="flex flex-col gap-3 bg-card border border-dashed border-border/80 p-4 sm:p-5 rounded-2xl w-full overflow-hidden hover:bg-muted/20 transition-all duration-200 cursor-pointer"
+      className="flex flex-col gap-3 bg-card p-4 sm:p-5 rounded-2xl w-full overflow-hidden hover:bg-muted transition-all duration-200 cursor-pointer"
     >
       <div className="flex items-center justify-between">
         <div className="text-[10px] sm:text-xs tracking-wide text-muted-foreground ">
@@ -43,7 +43,7 @@ const BlogCard = ({ title, description, tags, date, readTime }: Blog) => {
         {tags.map((tag) => (
           <span
             key={tag}
-            className="flex items-center gap-1 text-[12px]  text-muted-foreground bg-muted/50 px-1.5 py-0.5 rounded-sm border border-border/50"
+            className="flex items-center gap-1 text-[12px] text-muted-foreground bg-muted/50 px-1.5 py-0.5 rounded-sm "
           >
             {tag}
           </span>

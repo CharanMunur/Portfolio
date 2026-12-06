@@ -59,7 +59,7 @@ const BlogDetail = () => {
             {blog.tags.map((tag) => (
               <span
                 key={tag}
-                className="flex items-center gap-1 text-[12px]  text-muted-foreground bg-muted/50 px-1.5 py-0.5 rounded-sm border border-border/50"
+                className="flex items-center gap-1 text-[12px] text-muted-foreground bg-card px-1.5 py-0.5 rounded-sm "
               >
                 {tag}
               </span>

@@ -42,9 +42,10 @@ const NotFound = ({ backPath, backLabel }: NotFoundProps) => {
       <FadeIn delay={0.1}>
         <div className="flex min-h-[40vh] items-center justify-center">
           <div className="flex items-center text-lg sm:text-2xl font-light tracking-tight">
-            <span className="font-normal text-foreground pr-5 border-r-2 border-border/80">
+            <span className="font-normal text-foreground pr-5">
               404
             </span>
+            <span className="h-6 w-0.5 bg-border/80" aria-hidden="true" />
             <span className="pl-5 text-muted-foreground">
               Page not found
             </span>

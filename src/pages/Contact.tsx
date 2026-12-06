@@ -19,9 +19,9 @@ const Contact = () => {
         </button>
       </FadeIn>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 pt-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 pt-4">
         {/* Left Side: Matter */}
-        <div className="flex flex-col gap-10 justify-center">
+        <div className="flex flex-col gap-4 md:gap-8 justify-center">
           <FadeIn delay={0.1}>
             <h1 className="text-3xl font-light tracking-tight sm:text-4xl">
               Let's connect
@@ -37,35 +37,43 @@ const Contact = () => {
         </div>
 
         {/* Right Side: Links */}
-        <div className="flex flex-col gap-3 justify-center">
-          {socials.map((social, index) => (
-            <FadeIn key={social.name} delay={0.2 + index * 0.05}>
-              <a
-                href={social.href}
-                target={social.href.startsWith("mailto") ? undefined : "_blank"}
-                rel={
-                  social.href.startsWith("mailto") ? undefined : "noreferrer"
-                }
-                className="group flex items-center justify-between rounded-xl border border-dashed border-border/80 bg-card p-4 transition-all hover:border-foreground/30 hover:bg-muted/20"
+        <div className="grid grid-cols-2 gap-2.5 md:grid-cols-1 md:gap-3 content-center">
+          {socials.map((social, index) => {
+            const isLastOdd =
+              socials.length % 2 === 1 && index === socials.length - 1;
+            return (
+              <FadeIn
+                key={social.name}
+                delay={0.2 + index * 0.05}
+                className={isLastOdd ? "col-span-2 md:col-span-1" : undefined}
               >
-                <div className="flex items-center gap-4">
-                  <img
-                    src={
-                      resolvedTheme === "dark" && social.darkIcon
-                        ? social.darkIcon
-                        : social.icon
-                    }
-                    alt={social.name}
-                    className="h-6 w-6 rounded-sm object-contain"
-                  />
-                  <span className="text-base font-light tracking-tight">
-                    {social.name}
-                  </span>
-                </div>
-                <ArrowUpRight className="h-5 w-5 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground" />
-              </a>
-            </FadeIn>
-          ))}
+                <a
+                  href={social.href}
+                  target={social.href.startsWith("mailto") ? undefined : "_blank"}
+                  rel={
+                    social.href.startsWith("mailto") ? undefined : "noreferrer"
+                  }
+                  className="group flex items-center justify-between rounded-xl bg-card p-3 md:p-4 transition-all hover:bg-muted"
+                >
+                  <div className="flex items-center gap-2.5 md:gap-4 min-w-0">
+                    <img
+                      src={
+                        resolvedTheme === "dark" && social.darkIcon
+                          ? social.darkIcon
+                          : social.icon
+                      }
+                      alt={social.name}
+                      className="h-5 w-5 md:h-6 md:w-6 shrink-0 rounded-sm object-contain"
+                    />
+                    <span className="text-sm md:text-base font-light tracking-tight truncate">
+                      {social.name}
+                    </span>
+                  </div>
+                  <ArrowUpRight className="h-4 w-4 md:h-5 md:w-5 shrink-0 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground" />
+                </a>
+              </FadeIn>
+            );
+          })}
         </div>
       </div>
     </main>

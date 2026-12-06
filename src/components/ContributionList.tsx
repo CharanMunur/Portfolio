@@ -56,7 +56,7 @@ const ContributionList = ({
   if (items.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-16 text-center gap-3">
-        <div className="w-10 h-10 rounded-lg border border-dashed border-border/60 bg-muted/20 flex items-center justify-center">
+        <div className="w-10 h-10 rounded-lg bg-muted/20 flex items-center justify-center">
           {type === "pr" ? (
             <GitPullRequest className="w-4 h-4 text-muted-foreground/40" />
           ) : (
@@ -76,7 +76,6 @@ const ContributionList = ({
         <AccordionItem
           key={item.id}
           value={item.id}
-          className="border-border/60 border-dashed"
         >
           <AccordionTrigger className="hover:no-underline py-4 gap-4 items-center group/trigger">
             <div className="flex items-center gap-3 flex-1 min-w-0 text-left">
@@ -117,7 +116,7 @@ const ContributionList = ({
           </AccordionTrigger>
 
           <AccordionContent>
-            <div className="ml-7 mb-4 py-1.5 pl-4 border-l-2 border-muted-foreground/40 flex items-center">
+            <div className="ml-7 mb-4 py-1.5 pl-4 flex items-center">
               <p className="text-base text-muted-foreground font-light leading-relaxed">
                 {item.description}
               </p>

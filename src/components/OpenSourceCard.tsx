@@ -6,11 +6,11 @@ const OpenSourceCard = ({ project }: { project: OpenSourceProject }) => {
   return (
     <Link
       to={`/opensource/${project.slug}`}
-      className="group flex flex-row items-stretch h-28 bg-card border border-dashed border-border/80 rounded-xl p-1.5 gap-2 hover:bg-muted/20 hover:border-border transition-all duration-200"
+      className="group flex flex-row items-stretch h-28 bg-card rounded-xl p-1.5 gap-2 hover:bg-muted transition-all duration-200"
     >
       <div className="flex flex-row items-stretch w-full">
         {/* Square image panel */}
-        <div className="shrink-0 w-24 self-stretch flex items-center justify-center border-2 border-border rounded-xl group-hover:opacity-90 transition-opacity duration-200 p-1 sm:p-1 overflow-hidden">
+        <div className="shrink-0 w-24 self-stretch flex items-center justify-center rounded-xl bg-black/[0.03] dark:bg-white/[0.07] group-hover:opacity-90 transition-opacity duration-200 p-1 sm:p-1 overflow-hidden">
           <img
             src={project.logoLight}
             alt={project.name}

@@ -75,7 +75,7 @@ export function GitHubStars({
               setTooltipOpen(false);
               e.currentTarget.blur();
             }}
-            className="h-8 inline-flex items-center gap-2 rounded-full border border-dashed border-border/70 bg-muted/30 hover:bg-muted/50 px-2.5 text-xs font-light tracking-tight text-foreground transition-all hover:border-border cursor-pointer"
+            className="h-8 inline-flex items-center gap-2 rounded-full bg-card hover:bg-muted px-2.5 text-xs font-light tracking-tight text-foreground transition-all cursor-pointer"
           >
             <span className="shrink-0 flex items-center justify-center w-4 h-4">
               <img

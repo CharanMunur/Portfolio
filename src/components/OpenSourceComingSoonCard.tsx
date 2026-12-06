@@ -1,9 +1,9 @@
 export const OpenSourceComingSoonCard = () => {
   return (
-    <div className="flex flex-row items-stretch h-28 bg-card border border-dashed border-border/80 rounded-xl p-1.5 gap-2 opacity-70">
+    <div className="flex flex-row items-stretch h-28 bg-card rounded-xl p-1.5 gap-2 opacity-70">
       <div className="flex flex-row items-stretch w-full">
         {/* Square image panel */}
-        <div className="shrink-0 w-24 self-stretch flex items-center justify-center border-2 border-border/60 rounded-xl p-2 sm:p-2.5 overflow-hidden">
+        <div className="shrink-0 w-24 self-stretch flex items-center justify-center rounded-xl bg-black/[0.03] dark:bg-white/[0.07] p-2 sm:p-2.5 overflow-hidden">
           <span className="text-sm  text-muted-foreground text-center px-2 leading-relaxed">
             Coming
             <br />
@@ -23,11 +23,11 @@ export const OpenSourceComingSoonCard = () => {
           </p>
 
           <div className="flex items-center gap-3">
-            <span className="flex items-center gap-1 text-[12px]  text-muted-foreground bg-muted/50 px-1.5 py-0.5 rounded-sm border border-border/50">
+            <span className="flex items-center gap-1 text-[12px] text-muted-foreground bg-muted/50 px-1.5 py-0.5 rounded-sm ">
               Hidden
             </span>
             <span className="w-px h-2.5 bg-border/60" />
-            <span className="flex items-center gap-1 text-[12px]  text-muted-foreground bg-muted/50 px-1.5 py-0.5 rounded-sm border border-border/50">
+            <span className="flex items-center gap-1 text-[12px] text-muted-foreground bg-muted/50 px-1.5 py-0.5 rounded-sm ">
               Stats
             </span>
           </div>
@@ -39,7 +39,7 @@ export const OpenSourceComingSoonCard = () => {
 
 export const OpenSourceComingSoonCardWide = () => {
   return (
-    <div className="col-span-1 sm:col-span-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-card border border-dashed border-border/80 p-4 sm:p-5 rounded-xl w-full overflow-hidden opacity-70">
+    <div className="col-span-1 sm:col-span-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-card p-4 sm:p-5 rounded-xl w-full overflow-hidden opacity-70">
       <div className="flex flex-col gap-1 min-w-0 flex-1">
         <span className="text-lg sm:text-xl font-light tracking-tight text-foreground">
           More Contributions Coming Soon
@@ -54,7 +54,7 @@ export const OpenSourceComingSoonCardWide = () => {
         {["Pending", "Review"].map((label) => (
           <span
             key={label}
-            className="flex items-center gap-1 text-[12px]  text-muted-foreground bg-muted/50 px-1.5 py-0.5 rounded-sm border border-border/50"
+            className="flex items-center gap-1 text-[12px] text-muted-foreground bg-muted/50 px-1.5 py-0.5 rounded-sm "
           >
             {label}
           </span>

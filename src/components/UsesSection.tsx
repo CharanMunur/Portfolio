@@ -22,7 +22,7 @@ const UsesSection = () => {
         {featured.map((item) => (
           <div
             key={item.name}
-            className="flex flex-col sm:flex-row sm:items-start justify-between gap-1 sm:gap-4 py-2.5 border-b border-dashed border-border/40 last:border-0"
+            className="flex flex-col sm:flex-row sm:items-start justify-between gap-1 sm:gap-4 py-2.5"
           >
             <div className="flex flex-col gap-1 min-w-0">
               <div className="flex items-center gap-2">

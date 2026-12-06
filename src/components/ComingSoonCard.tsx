@@ -3,8 +3,8 @@ import { BiLink } from "react-icons/bi";
 
 const ComingSoonCard = () => {
   return (
-    <div className="flex flex-col gap-2 bg-card border border-dashed border-border/80 p-1.5 rounded-xl w-full overflow-hidden opacity-70">
-      <div className="group/image rounded-lg overflow-hidden w-full aspect-video bg-muted/20 border border-dashed border-border/40 flex items-center justify-center">
+    <div className="flex flex-col gap-2 bg-card p-1.5 rounded-xl w-full overflow-hidden opacity-70">
+      <div className="group/image rounded-lg overflow-hidden w-full aspect-video bg-muted/20 flex items-center justify-center">
         <span className="text-xl text-muted-foreground">Coming Soon</span>
       </div>
 
@@ -17,20 +17,20 @@ const ComingSoonCard = () => {
       </div>
 
       <div className="flex items-center gap-4 px-2 mt-4 h-5">
-        <span className="flex items-center gap-1 text-[12px]  text-muted-foreground bg-muted/50 px-1.5 py-0.5 rounded-sm border border-border/50">
+        <span className="flex items-center gap-1 text-[12px] text-muted-foreground bg-muted/50 px-1.5 py-0.5 rounded-sm ">
           Tech
         </span>
-        <span className="flex items-center gap-1 text-[12px]  text-muted-foreground bg-muted/50 px-1.5 py-0.5 rounded-sm border border-border/50">
+        <span className="flex items-center gap-1 text-[12px] text-muted-foreground bg-muted/50 px-1.5 py-0.5 rounded-sm ">
           Stack
         </span>
-        <span className="flex items-center gap-1 text-[12px]  text-muted-foreground bg-muted/50 px-1.5 py-0.5 rounded-sm border border-border/50">
+        <span className="flex items-center gap-1 text-[12px] text-muted-foreground bg-muted/50 px-1.5 py-0.5 rounded-sm ">
           Hidden
         </span>
       </div>
 
-      <div className="w-full h-px bg-border mt-2 mb-1" />
+      <div className="w-full h-px bg-border mt-1" />
 
-      <div className="flex items-center justify-between mt-1 px-2 pb-2">
+      <div className="flex items-center justify-between px-2 pb-2">
         <div className="flex items-center gap-1 text-muted-foreground/50 cursor-not-allowed">
           <BiLink className="w-4 h-4" />
           <p className="text-[15px] font-extralight">Live</p>
@@ -48,7 +48,7 @@ export default ComingSoonCard;
 
 export const ComingSoonCardWide = () => {
   return (
-    <div className="col-span-1 sm:col-span-2 flex flex-col gap-3 bg-card border border-dashed border-border/80 p-4 sm:p-5 rounded-xl w-full overflow-hidden opacity-70">
+    <div className="col-span-1 sm:col-span-2 flex flex-col gap-3 bg-card p-4 sm:p-5 rounded-xl w-full overflow-hidden opacity-70">
       <div className="flex items-start justify-between gap-4">
         <div className="flex flex-col gap-1 min-w-0">
           <span className="text-lg sm:text-xl font-light tracking-tight text-foreground">
@@ -76,7 +76,7 @@ export const ComingSoonCardWide = () => {
         {["Tech", "Stack", "Hidden"].map((label) => (
           <span
             key={label}
-            className="text-[12px] text-muted-foreground bg-muted/50 px-2 py-0.5 rounded-md border border-border/50"
+            className="text-[12px] text-muted-foreground bg-muted/50 px-2 py-0.5 rounded-md "
           >
             {label}
           </span>

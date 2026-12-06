@@ -47,7 +47,7 @@ const Uses = () => {
                 {category.items.map((item) => (
                   <div
                     key={item.name}
-                    className="flex flex-col sm:flex-row sm:items-start justify-between gap-1 sm:gap-4 py-2 border-b border-dashed border-border/40 last:border-0"
+                    className="flex flex-col sm:flex-row sm:items-start justify-between gap-1 sm:gap-4 py-2"
                   >
                     <div className="flex flex-col gap-1 min-w-0">
                       <div className="flex items-center gap-2">
@@ -86,7 +86,7 @@ const Uses = () => {
 
       {/* Note footer */}
       <FadeIn delay={0.3}>
-        <p className="text-xs text-muted-foreground/70 font-light leading-relaxed pt-4 border-t border-dashed border-border/40">
+        <p className="text-xs text-muted-foreground/70 font-light leading-relaxed pt-4">
           This page is inspired by the <a href="https://uses.tech" target="_blank" rel="noreferrer" className="underline underline-offset-4 hover:text-foreground">/uses page movement</a> created by <a href="https://wesbos.com" target="_blank" rel="noreferrer" className="underline underline-offset-4 hover:text-foreground">Wes Bos</a>.
         </p>
       </FadeIn>

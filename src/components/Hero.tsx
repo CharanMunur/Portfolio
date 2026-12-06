@@ -36,7 +36,7 @@ const Hero = () => {
               src={`${import.meta.env.BASE_URL}images/musashi.svg`}
               alt="profile"
               decoding="async"
-              className="block h-35 w-35 shrink-0 rounded-full border-2 border-border object-cover object-center p-1 shadow-sm sm:h-40 sm:w-40"
+              className="block h-35 w-35 shrink-0 rounded-full object-cover object-center p-1 sm:h-40 sm:w-40"
             />
           </div>
           <div className="flex h-full flex-col justify-center gap-2 sm:gap-3">
@@ -100,7 +100,7 @@ const Hero = () => {
               {skills.map((skill) => (
                 <span
                   key={skill.name}
-                  className="bg-card ml-1 inline-flex items-center gap-1.5 rounded-md border border-dashed px-2 py-1 text-xs text-foreground sm:px-2.5 sm:text-sm transition-colors hover:border-foreground/30"
+                  className="bg-card ml-1 inline-flex items-center gap-1.5 rounded-md border border-dashed border-transparent px-2 py-1 text-xs text-foreground sm:px-2.5 sm:text-sm transition-colors hover:border-foreground/30"
                 >
                   <TechIcon item={skill} className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                   {skill.name}
@@ -123,7 +123,7 @@ const Hero = () => {
               target="_blank"
               rel="noreferrer"
             >
-              <Button variant="outline" size="lg" className="bg-card border-dashed">
+              <Button variant="outline" size="lg" className="bg-card">
                 Resume
                 <BookText />
               </Button>

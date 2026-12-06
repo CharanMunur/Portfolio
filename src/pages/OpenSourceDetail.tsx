@@ -26,15 +26,15 @@ const OpenSourceDetail = () => {
 
   const statPills = (
     <div className="flex items-center gap-2 flex-wrap">
-      <span className="inline-flex items-center gap-1.5 text-xs tracking-wide text-muted-foreground bg-muted/30 border border-border/60 border-dashed px-2.5 py-1 rounded-md">
+      <span className="inline-flex items-center gap-1.5 text-xs tracking-wide text-muted-foreground bg-card px-2.5 py-1 rounded-md">
         <GitPullRequest className="w-3 h-3 text-purple-500" />
         {project.prs.length} pull request{project.prs.length !== 1 ? "s" : ""}
       </span>
-      <span className="inline-flex items-center gap-1.5 text-xs tracking-wide text-muted-foreground bg-muted/30 border border-border/60 border-dashed px-2.5 py-1 rounded-md">
+      <span className="inline-flex items-center gap-1.5 text-xs tracking-wide text-muted-foreground bg-card px-2.5 py-1 rounded-md">
         <CircleDot className="w-3 h-3 text-emerald-500" />
         {project.issues.length} issue{project.issues.length !== 1 ? "s" : ""}
       </span>
-      <span className="inline-flex items-center gap-1.5 text-xs tracking-wide text-muted-foreground bg-muted/30 border border-border/60 border-dashed px-2.5 py-1 rounded-md">
+      <span className="inline-flex items-center gap-1.5 text-xs tracking-wide text-muted-foreground bg-card px-2.5 py-1 rounded-md">
         {totalContributions} total
       </span>
     </div>
@@ -58,7 +58,7 @@ const OpenSourceDetail = () => {
         <div className="flex flex-col gap-4">
           <div className="flex flex-row gap-4">
             {/* Square icon panel */}
-            <div className="shrink-0 w-20 h-20 sm:w-28 sm:h-28 rounded-xl border border-dashed border-border/80 bg-muted/20 flex items-center justify-center p-1.5 sm:p-1 overflow-hidden">
+            <div className="shrink-0 w-20 h-20 sm:w-28 sm:h-28 rounded-xl bg-card flex items-center justify-center p-1.5 sm:p-1 overflow-hidden">
               <img
                 src={project.logoLight}
                 alt={project.name}

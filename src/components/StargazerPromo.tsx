@@ -1,132 +1,179 @@
 import { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { X } from "lucide-react";
 
-const ONE_HOUR_MS = 60 * 60 * 1000;
-const STORAGE_KEY = "stargazer_promo_dismissed_until";
+const NEXT_CARD_DELAY_MS = 5_000;
+const CYCLE_BREAK_MS = 20_000;
+
+interface PromoItem {
+  id: "stargazer" | "clippy";
+  name: string;
+  href: string;
+  description: string;
+}
+
+const PROMOS: PromoItem[] = [
+  {
+    id: "stargazer",
+    name: "Stargazer",
+    href: "https://stargazer.charanmunur.in",
+    description:
+      "An open-source tool to turn your GitHub stars into shareable videos & images",
+  },
+  {
+    id: "clippy",
+    name: "Clippy",
+    href: "https://github.com/CharanMunur/Clippy/releases",
+    description:
+      "A native GNOME clipboard manager in Rust—search, pin, and drag text or image history locally",
+  },
+];
+
+const ClippyLogo = () => (
+  <div className="flex items-center justify-center gap-2.5 h-12 sm:h-14">
+    <img
+      src="/clippy.png"
+      alt="Clippy"
+      className="h-11 w-11 sm:h-12 sm:w-12 shrink-0 object-contain"
+    />
+    <span className="text-xl sm:text-2xl font-normal tracking-tight text-foreground">
+      Clippy
+    </span>
+  </div>
+);
 
 export const StargazerPromo = () => {
-  const [shouldRender, setShouldRender] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
+  const [activeIdx, setActiveIdx] = useState(0);
   const hasTriggeredRef = useRef(false);
+  const reopenTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
-    sessionStorage.removeItem("dismissed_stargazer_promo");
-
-    const dismissedUntil = Number(localStorage.getItem(STORAGE_KEY) || 0);
-    const isCooldowned = Date.now() < dismissedUntil;
-
-    if (!isCooldowned) {
-      setShouldRender(true);
-
-      const triggerShow = () => {
-        if (!hasTriggeredRef.current) {
-          hasTriggeredRef.current = true;
-          setIsVisible(true);
-        }
-      };
-
-      // Trigger 1: 5-second fallback timer
-      const timer = setTimeout(() => {
-        triggerShow();
-      }, 5000);
-
-      // Trigger 2: IntersectionObserver on #projects section
-      let observer: IntersectionObserver | null = null;
-      const projectsEl = document.getElementById("projects");
-
-      if (projectsEl) {
-        observer = new IntersectionObserver(
-          (entries) => {
-            if (entries.some((entry) => entry.isIntersecting)) {
-              triggerShow();
-            }
-          },
-          { threshold: 0.1 }
-        );
-        observer.observe(projectsEl);
-      } else {
-        const checkProjectsInterval = setInterval(() => {
-          const el = document.getElementById("projects");
-          if (el) {
-            const rect = el.getBoundingClientRect();
-            if (rect.top <= window.innerHeight && rect.bottom >= 0) {
-              triggerShow();
-            }
-          }
-        }, 500);
-
-        return () => {
-          clearTimeout(timer);
-          clearInterval(checkProjectsInterval);
-        };
+    const triggerShow = () => {
+      if (!hasTriggeredRef.current) {
+        hasTriggeredRef.current = true;
+        setIsVisible(true);
       }
+    };
+
+    // Trigger 1: 5-second fallback timer
+    const timer = setTimeout(triggerShow, 5000);
+
+    // Trigger 2: IntersectionObserver on #projects section
+    let observer: IntersectionObserver | null = null;
+    const projectsEl = document.getElementById("projects");
+
+    if (projectsEl) {
+      observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            triggerShow();
+          }
+        },
+        { threshold: 0.1 }
+      );
+      observer.observe(projectsEl);
 
       return () => {
         clearTimeout(timer);
-        if (observer) observer.disconnect();
+        observer?.disconnect();
       };
     }
+
+    const checkProjectsInterval = setInterval(() => {
+      const el = document.getElementById("projects");
+      if (el) {
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= window.innerHeight && rect.bottom >= 0) {
+          triggerShow();
+        }
+      }
+    }, 500);
+
+    return () => {
+      clearTimeout(timer);
+      clearInterval(checkProjectsInterval);
+    };
   }, []);
 
-  const handleDismiss = (e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
+  useEffect(() => {
+    return () => {
+      if (reopenTimerRef.current) {
+        clearTimeout(reopenTimerRef.current);
+      }
+    };
+  }, []);
+
+  const handleDismiss = () => {
     setIsVisible(false);
-    localStorage.setItem(STORAGE_KEY, (Date.now() + ONE_HOUR_MS).toString());
+    if (reopenTimerRef.current) {
+      clearTimeout(reopenTimerRef.current);
+    }
+
+    const nextIdx = (activeIdx + 1) % PROMOS.length;
+    const delay = nextIdx === 0 ? CYCLE_BREAK_MS : NEXT_CARD_DELAY_MS;
+
+    reopenTimerRef.current = setTimeout(() => {
+      setActiveIdx(nextIdx);
+      setIsVisible(true);
+    }, delay);
   };
 
-  if (!shouldRender) return null;
+  const promo = PROMOS[activeIdx];
 
   return (
     <AnimatePresence>
       {isVisible && (
         <motion.div
-          initial={{ opacity: 0, y: 24, scale: 0.95 }}
+          key={promo.id}
+          initial={reduceMotion ? false : { opacity: 0, y: 24, scale: 0.95 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: 24, scale: 0.95 }}
+          exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 24, scale: 0.95 }}
           transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
           className="fixed bottom-4 right-4 z-50 w-64 sm:w-72"
         >
-          {/* Entire Card is Clickable Link */}
-          <a
-            href="https://stargazer.charanmunur.in"
-            target="_blank"
-            rel="noreferrer"
-            className="group block relative rounded-2xl border border-dotted border-border/80 bg-card/70 p-[5px] shadow-xl backdrop-blur-md transition-all hover:border-muted-foreground/40 cursor-pointer"
-          >
-            {/* Inner Card Framing */}
-            <div className="relative flex flex-col items-center gap-3.5 rounded-xl bg-card p-4 sm:p-5 text-center">
-              {/* Dedicated Dismiss (X) Button */}
-              <button
-                onClick={handleDismiss}
-                aria-label="Close Stargazer promo"
-                title="Dismiss promo for 1 hour"
-                className="absolute top-2.5 right-2.5 z-10 flex h-6 w-6 items-center justify-center rounded-md border border-border/60 bg-muted/40 text-muted-foreground hover:border-muted-foreground/40 transition-colors cursor-pointer"
-              >
-                <X size={14} className="shrink-0 text-muted-foreground" />
-              </button>
+          <div className="relative rounded-2xl bg-card p-[5px] shadow-xl backdrop-blur-md">
+            <button
+              type="button"
+              onClick={handleDismiss}
+              aria-label={`Close ${promo.name} promo`}
+              title="Close"
+              className="absolute top-3 right-3 z-10 flex h-7 w-7 items-center justify-center rounded-full bg-foreground/[0.08] hover:bg-foreground/[0.15] text-foreground/80 hover:text-foreground transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+            >
+              <X size={14} strokeWidth={2.2} className="shrink-0" />
+            </button>
 
-              {/* Logo in Middle */}
+            <a
+              href={promo.href}
+              target="_blank"
+              rel="noreferrer"
+              className="group relative flex flex-col items-center gap-3.5 rounded-xl bg-card p-4 sm:p-5 text-center cursor-pointer"
+            >
               <div className="flex items-center justify-center pt-1">
-                <img
-                  src="/stargazer-light.svg"
-                  alt="Stargazer"
-                  className="h-12 sm:h-14 w-auto object-contain dark:hidden"
-                />
-                <img
-                  src="/stargazer-dark.svg"
-                  alt="Stargazer"
-                  className="hidden h-12 sm:h-14 w-auto object-contain dark:block"
-                />
+                {promo.id === "stargazer" ? (
+                  <>
+                    <img
+                      src="/stargazer-light.svg"
+                      alt="Stargazer"
+                      className="h-12 sm:h-14 w-auto object-contain dark:hidden"
+                    />
+                    <img
+                      src="/stargazer-dark.svg"
+                      alt="Stargazer"
+                      className="hidden h-12 sm:h-14 w-auto object-contain dark:block"
+                    />
+                  </>
+                ) : (
+                  <ClippyLogo />
+                )}
               </div>
 
-              {/* Description Copy */}
               <p className="text-xs sm:text-sm font-light leading-relaxed text-muted-foreground">
-                An open-source tool to turn your GitHub stars into shareable videos & images
+                {promo.description}
               </p>
-            </div>
-          </a>
+            </a>
+          </div>
         </motion.div>
       )}
     </AnimatePresence>

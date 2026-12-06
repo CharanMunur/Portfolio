@@ -44,7 +44,6 @@ const ProjectDetail = () => {
             <a href={project.githubLink} target="_blank" rel="noreferrer">
               <Button
                 variant="outline"
-                className="border border-border border-dashed"
                 size="lg"
               >
                 <LuGithub className="w-4 h-4" />
@@ -61,7 +60,7 @@ const ProjectDetail = () => {
         </FadeIn>
         <FadeIn delay={0.2}>
           <img
-            className="rounded-lg border border-border border-dashed"
+            className="rounded-lg "
             src={project.imgSrc}
             alt={project.name}
             loading="lazy"
@@ -75,7 +74,7 @@ const ProjectDetail = () => {
             {project.techStack.map((tech) => (
               <span
                 key={tech.name}
-                className="bg-card ml-1 inline-flex items-center gap-1.5 rounded-md border border-dashed px-1 py-1.5 text-xs text-foreground sm:px-3.5 sm:text-sm"
+                className="bg-card ml-1 inline-flex items-center gap-1.5 rounded-md px-1 py-1.5 text-xs text-foreground sm:px-3.5 sm:text-sm"
               >
                 <TechIcon item={tech} className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                 {tech.name}

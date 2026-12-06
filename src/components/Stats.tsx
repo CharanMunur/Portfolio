@@ -184,7 +184,7 @@ function useGitHubUser(
                 <img
                   src={r.avatarUrl}
                   alt=""
-                  className="size-full object-cover rounded-full ring-1 ring-border/50"
+                  className="size-full object-cover rounded-full"
                   width="24"
                   height="24"
                 />
@@ -243,7 +243,7 @@ const Tooltip = ({
     >
       <motion.div
         ref={ref}
-        className="whitespace-nowrap rounded-lg bg-popover px-2 py-1 text-[11px] font-medium text-popover-foreground border border-border shadow-none"
+        className="whitespace-nowrap rounded-lg bg-foreground px-2 py-1 text-[11px] font-medium text-background shadow-none"
         initial={reduceMotion ? false : { opacity: 0, scale: 0.94 }}
         animate={{ opacity: 1, scale: 1 }}
         exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.94 }}
@@ -420,7 +420,7 @@ const Avatar = ({
     layoutId={layoutId}
     transition={transition}
     className={cn(
-      "grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-muted border text-[10px] font-semibold uppercase text-foreground ring-2 ring-background",
+      "grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-muted text-[10px] font-semibold uppercase text-foreground ring-2 ring-background",
       "[&_img]:size-full [&_img]:object-cover [&_svg]:size-full",
       className,
     )}
@@ -439,7 +439,7 @@ const RepoRow = ({
   transition: Transition;
 }) => {
   const className =
-    "flex items-center gap-2.5 rounded-lg mx-1.5 px-2 py-1.5 transition-colors hover:bg-muted/80";
+    "flex items-center gap-2.5 rounded-lg mx-1.5 px-2 py-1.5 transition-colors hover:bg-foreground/[0.06]";
 
   const content = (
     <>
@@ -593,7 +593,7 @@ const GitHubActivity = ({
     <div
       data-slot="github-activity"
       className={cn(
-        "relative max-w-full overflow-hidden rounded-xl bg-card/70 p-3.5 text-foreground border border-dashed border-border/80 shadow-none transition-all duration-300",
+        "relative max-w-full overflow-hidden rounded-xl bg-card p-3.5 text-foreground shadow-none transition-all duration-300",
         repos.length > 0 && "pb-[68px]",
         className,
       )}
@@ -624,7 +624,7 @@ const GitHubActivity = ({
           data-slot="github-activity-panel"
           data-state={open ? "open" : "closed"}
           className={cn(
-            "absolute inset-x-1.5 bottom-1.5 overflow-hidden bg-card/95 backdrop-blur-xl border border-border/80 shadow-none",
+            "absolute inset-x-1.5 bottom-1.5 overflow-hidden bg-[color-mix(in_oklch,var(--card),var(--foreground)_2%)]/95 dark:bg-[color-mix(in_oklch,var(--card),var(--foreground)_6%)]/95 backdrop-blur-xl shadow-none",
             open && "top-1.5",
           )}
           style={{ borderRadius: 12 }}
@@ -663,7 +663,7 @@ const GitHubActivity = ({
                 aria-label={
                   open ? "Hide top repositories" : "Show top repositories"
                 }
-                className="grid size-6 shrink-0 place-items-center rounded-full bg-muted hover:bg-accent transition-colors"
+                className="grid size-6 shrink-0 place-items-center rounded-full bg-foreground/[0.05] hover:bg-foreground/[0.1] dark:bg-foreground/[0.07] dark:hover:bg-foreground/[0.13] transition-colors"
               >
                 <Chevron open={open} transition={transition} />
               </button>

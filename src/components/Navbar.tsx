@@ -26,7 +26,7 @@ const Navbar = () => {
 
   return (
     <nav
-      className={`sticky top-0 z-50 w-full border-b border-dashed border-border/60 transition-all ${isOpen ? "bg-background" : "bg-background/65 backdrop-blur"}`}
+      className={`sticky top-0 z-50 w-full transition-all ${isOpen ? "bg-background" : "bg-background/65 backdrop-blur"}`}
     >
       <div className="mx-auto flex h-16 w-full max-w-3xl items-center justify-between gap-4 px-4 sm:px-6">
         <Link
@@ -66,12 +66,12 @@ const Navbar = () => {
             value={currentTheme}
             onValueChange={(v) => setTheme(v as "light" | "dark" | "system")}
           >
-            <TabsList className="flex rounded-full border border-dashed border-border/70 bg-muted/30 gap-1 p-1">
+            <TabsList className="flex rounded-full bg-foreground/[0.07] dark:bg-white/[0.07] gap-1 p-1">
               {themes.map(({ theme, icon: Icon }) => (
                 <TabsTrigger
                   key={theme}
                   value={theme}
-                  className="h-6 w-6 rounded-full flex items-center justify-center bg-transparent text-muted-foreground transition-colors hover:text-foreground data-[state=active]:bg-background data-[state=active]:text-foreground! data-[state=active]:shadow-sm"
+                  className="h-6 w-6 rounded-full flex items-center justify-center bg-transparent text-muted-foreground transition-colors hover:text-foreground data-[state=active]:bg-background dark:data-[state=active]:bg-white/[0.18] data-[state=active]:text-foreground! data-[state=active]:shadow-xs cursor-pointer"
                 >
                   <Icon className="size-[16px]" />
                 </TabsTrigger>
@@ -82,7 +82,7 @@ const Navbar = () => {
 
         {/* Mobile Toggle Button */}
         <button
-          className="relative w-9 h-9 flex sm:hidden items-center justify-center p-2 text-muted-foreground hover:text-foreground rounded-md hover:bg-muted/50 transition-colors duration-200"
+          className="relative w-9 h-9 flex sm:hidden items-center justify-center p-2 text-muted-foreground hover:text-foreground rounded-md hover:bg-muted transition-colors duration-200"
           onClick={() => setIsOpen(!isOpen)}
           aria-label="Toggle Menu"
         >
@@ -103,7 +103,7 @@ const Navbar = () => {
 
       {/* Mobile Menu */}
       <div
-        className={`sm:hidden absolute top-16 left-0 w-full border-b border-dashed border-border/60 bg-background px-4 py-4 flex flex-col gap-4 shadow-sm transition-all ease-in-out duration-200 origin-top ${
+        className={`sm:hidden absolute top-16 left-0 w-full bg-background px-4 py-4 flex flex-col gap-4 shadow-sm transition-all ease-in-out duration-200 origin-top ${
           isOpen
             ? "opacity-100 translate-y-0 pointer-events-auto"
             : "opacity-0 -translate-y-4 pointer-events-none"
@@ -114,8 +114,8 @@ const Navbar = () => {
             const isActive = location.pathname.startsWith(href);
             const itemClass = `rounded-md px-3 py-2.5 text-base font-light tracking-tight transition-colors ${
               isActive
-                ? "bg-accent/60 text-foreground"
-                : "text-muted-foreground hover:text-foreground hover:bg-accent/30"
+                ? "bg-muted text-foreground"
+                : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
             }`;
             return (
               <Link
@@ -138,12 +138,12 @@ const Navbar = () => {
             value={currentTheme}
             onValueChange={(v) => setTheme(v as "light" | "dark" | "system")}
           >
-            <TabsList className="flex rounded-full border border-dashed border-border/70 bg-muted/30 gap-1 p-1">
+            <TabsList className="flex rounded-full bg-foreground/[0.07] dark:bg-white/[0.07] gap-1 p-1">
               {themes.map(({ theme, icon: Icon }) => (
                 <TabsTrigger
                   key={theme}
                   value={theme}
-                  className="h-6 w-6 rounded-full flex items-center justify-center bg-transparent text-muted-foreground transition-colors hover:text-foreground data-[state=active]:bg-background data-[state=active]:text-foreground! data-[state=active]:shadow-sm"
+                  className="h-6 w-6 rounded-full flex items-center justify-center bg-transparent text-muted-foreground transition-colors hover:text-foreground data-[state=active]:bg-background dark:data-[state=active]:bg-white/[0.18] data-[state=active]:text-foreground! data-[state=active]:shadow-xs cursor-pointer"
                 >
                   <Icon className="size-[16px]" />
                 </TabsTrigger>

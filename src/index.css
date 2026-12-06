@@ -7,22 +7,22 @@
 :root {
   --background: oklch(1 0 0);
   --foreground: oklch(0.1450 0 0);
-  --card: oklch(0.9950 0 0);
+  --card: oklch(0.9780 0 0);
   --card-foreground: oklch(0.1450 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.1450 0 0);
   --primary: oklch(0.2050 0 0);
   --primary-foreground: oklch(0.9850 0 0);
-  --secondary: oklch(0.9700 0 0);
+  --secondary: oklch(0.9550 0 0);
   --secondary-foreground: oklch(0.2050 0 0);
-  --muted: oklch(0.9700 0 0);
-  --muted-foreground: oklch(0.5560 0 0);
-  --accent: oklch(0.9700 0 0);
+  --muted: oklch(0.9550 0 0);
+  --muted-foreground: oklch(0.5400 0 0);
+  --accent: oklch(0.9320 0 0);
   --accent-foreground: oklch(0.2050 0 0);
   --destructive: oklch(0.5770 0.2450 27.3250);
   --destructive-foreground: oklch(1 0 0);
-  --border: oklch(0.9220 0 0);
-  --input: oklch(0.9220 0 0);
+  --border: oklch(0.9150 0 0);
+  --input: oklch(0.9150 0 0);
   --ring: oklch(0.7080 0 0);
   --chart-1: oklch(0.8100 0.1000 252);
   --chart-2: oklch(0.6200 0.1900 260);
@@ -67,7 +67,7 @@
 .dark {
   --background: oklch(0.1450 0 0);
   --foreground: oklch(0.9850 0 0);
-  --card: oklch(0.2050 0 0);
+  --card: oklch(0.2250 0 0);
   --card-foreground: oklch(0.9850 0 0);
   --popover: oklch(0.2690 0 0);
   --popover-foreground: oklch(0.9850 0 0);
@@ -303,6 +303,6 @@
 }
 
 ::selection {
-  background-color: #ffffff;
-  color: #000000;
+  background-color: var(--foreground);
+  color: var(--background);
 }
