@@ -3,7 +3,8 @@ import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { X } from "lucide-react";
 
 const NEXT_CARD_DELAY_MS = 5_000;
-const CYCLE_BREAK_MS = 20_000;
+const CYCLE_BREAK_MS = 30 * 60 * 1_000;
+const CYCLE_RESUME_KEY = "promo-cycle-resume-at";
 
 interface PromoItem {
   id: "stargazer" | "clippy";
@@ -50,6 +51,19 @@ export const StargazerPromo = () => {
   const reduceMotion = useReducedMotion();
 
   useEffect(() => {
+    let resumeAt = 0;
+    try {
+      resumeAt = Number(localStorage.getItem(CYCLE_RESUME_KEY)) || 0;
+    } catch {
+      // Continue with the in-memory timer if storage is unavailable.
+    }
+
+    if (resumeAt > Date.now()) {
+      hasTriggeredRef.current = true;
+      const timer = setTimeout(() => setIsVisible(true), resumeAt - Date.now());
+      return () => clearTimeout(timer);
+    }
+
     const triggerShow = () => {
       if (!hasTriggeredRef.current) {
         hasTriggeredRef.current = true;
@@ -113,6 +127,14 @@ export const StargazerPromo = () => {
 
     const nextIdx = (activeIdx + 1) % PROMOS.length;
     const delay = nextIdx === 0 ? CYCLE_BREAK_MS : NEXT_CARD_DELAY_MS;
+
+    if (nextIdx === 0) {
+      try {
+        localStorage.setItem(CYCLE_RESUME_KEY, String(Date.now() + delay));
+      } catch {
+        // The current page can still use the in-memory timer.
+      }
+    }
 
     reopenTimerRef.current = setTimeout(() => {
       setActiveIdx(nextIdx);
