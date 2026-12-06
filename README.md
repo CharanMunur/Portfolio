@@ -19,14 +19,13 @@ A minimal, editorial developer portfolio built with React 19, Vite, TypeScript, 
 
 ## Routes
 
-- `/` — Homepage (Hero, Skills, Featured Projects, Open Source Timeline, Blogs, Uses preview, GitHub Activity, Quote)
+- `/` — Homepage (Hero, Skills, Featured Projects, Open Source Timeline, Blogs, GitHub Activity, Quote)
 - `/projects` — All projects index
 - `/projects/:slug` — Project detail & case study
 - `/opensource` — Open source contributions index
 - `/opensource/:slug` — Open source contribution detail & PR/Issue list
 - `/blogs` — Technical articles & writing archive
 - `/blogs/:slug` — Blog article reader with Markdown rendering
-- `/uses` — Developer setup, hardware, editor configuration & tools
 - `/contact` — Contact page & social links
 
 ---
@@ -35,7 +34,7 @@ A minimal, editorial developer portfolio built with React 19, Vite, TypeScript, 
 
 - **Editorial Layout**: Narrow `max-w-3xl` reading column for high legibility across mobile and desktop.
 - **Monochrome Utility Aesthetic**: Low-weight typography, dashed borders, clean line tabs, and subtle motion reveals.
-- **Data-Driven Content**: All portfolio content (projects, open source PRs, blogs, uses, tech stack) is decoupled into `src/data/*.ts`.
+- **Data-Driven Content**: All portfolio content (projects, open source PRs, blogs, tech stack) is decoupled into `src/data/*.ts`.
 - **Responsive Typography System**: Proportional font scaling across small mobile screens (`< sm`) and desktop screens.
 - **Visitor Tracking**: Client-side hashed fingerprint (`src/lib/fingerprint.ts`) sent to Vercel serverless function (`api/visitors.ts`) backed by Supabase.
 - **GitHub Activity Graph**: Interactive contribution grid with month labels, tooltip popovers, and expandable repository panel.
@@ -95,7 +94,7 @@ portfolio/
     ├── components/       # Reusable UI & section components
     │   ├── ui/          # Radix & shadcn primitives (tabs, accordion, button)
     │   └── helpers/     # FadeIn animation, TechIcon, SmoothScroll
-    ├── data/            # Portfolio content (projects, opensource, blogs, uses)
+    ├── data/            # Portfolio content (projects, opensource, blogs)
     ├── lib/             # Shared utilities & fingerprint generator
     ├── pages/            # Route page components
     ├── main.tsx          # Application entrypoint & Router config

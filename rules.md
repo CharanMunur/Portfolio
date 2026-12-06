@@ -86,7 +86,7 @@ src/
 │   │   ├── FadeIn.tsx        # Viewport-aware entrance wrapper
 │   │   ├── ScrollToTop.tsx   # Route-change scroll manager
 │   │   └── TechIcon.tsx      # SVG icon mapper & fallback handler
-│   ├── [DomainSections].tsx  # Section blocks: Hero, UsesSection, ProjectSection
+│   ├── [DomainSections].tsx  # Section blocks: Hero, ProjectSection
 │   └── [DomainCards].tsx     # Reusable presentation cards: ProjectCard, BlogCard
 ├── features/                 # Modular capabilities (e.g. theme switcher)
 │   └── theme/                # ModeToggle & theme switching logic

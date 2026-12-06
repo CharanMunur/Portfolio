@@ -9,7 +9,6 @@ const navItems = [
   { href: "/projects", label: "Projects" },
   { href: "/opensource", label: "Open Source" },
   { href: "/blogs", label: "Blogs" },
-  { href: "/uses", label: "Uses" },
 ];
 
 const themes = [
